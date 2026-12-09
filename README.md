@@ -197,3 +197,70 @@ Skills 研究体系
 
 所有论文 PDF 存放于本地 `skills bench/` 文件夹（`/Volumes/SanDisk/Computational Law/skills bench/`）。
 
+## 法律领域（LexSkill）
+
+> 2026-12 更新：法律领域不再空白。通过 SkillsBench 引用网络发现了中文法律 Skill 框架。
+
+### LexSkill
+
+> A Systematic Chinese Legal Skill Framework with High-Quality Annotations and an Execution Harness（2026）
+
+首个系统性中文法律 Skill 框架，含高质量标注和执行 harness。通过引用网络发现，GitHub 暂未公开对应仓库。
+
+## 基准扩展（引用网络新发现）
+
+### SkillBuffBench（[arXiv 2611.22017](https://arxiv.org/abs/2611.22017)）
+
+跨 harness、模型、skill 访问模式、memory 全维度测量 Skills 贡献。
+
+### ClawShiftBench（[arXiv 2611.35510](https://arxiv.org/abs/2611.35510)）
+
+测跨合同/跨环境的 Skill 可迁移性（skill portability）。
+
+### [SkillLifeBench](https://github.com/Tasselszcx/SkillLifeBench)
+
+Skills 全生命周期安全评估（创建 → 使用 → 退役），含代码、任务、结果和可复现证据。
+
+### EvoLink-Bench（[arXiv 2611.34400](https://arxiv.org/abs/2611.34400)）
+
+长程互依任务流中的自进化 agent 基准。
+
+### WorkflowArena（[arXiv 2611.12856](https://arxiv.org/abs/2611.12856)）
+
+多 agent 可执行工作流编排基准。
+
+## SkillsBench 批判性审计
+
+### What Does Skill Lift Actually Measure?（[arXiv 2611.33943](https://arxiv.org/abs/2611.33943)）
+
+对 SkillsBench 做源码级审计和噪声感知重分析（8,769 条轨迹），质疑 +16.2pp 这个数字。这类批判工作是领域成熟的标志。
+
+## 方法前沿
+
+通过闭环检索（引用网络）发现 2026 下半年 Skills 研究的两大方法方向：
+
+**Skill 进化/优化**（衍生自 MedSkill-E2 的 EBU-Evolve 思路）
+- EvoSkill3D（3D 编码 agent 递归自进化）
+- EvoMoSkill（skill 混合专家进化）
+- EvoSVA（从验证轨迹学 SVA 生成）
+- AutoSECO（组合优化跨问题 skill 进化）
+- VISE（无 verifier 依赖的 skill 自进化）
+- Synapse（通过程序修复优化自然语言 skill）
+- Hierarchical Skill Evolution（分层 skill 进化 for coding agent）
+
+**Skill 编排/路由**
+- MetaSkill（可复用问题求解方法的自适应编排）
+- Skill Adapter（个性化修改与在线路由）
+- Skill-Composer（从多市场按需求选择 skill）
+- SkillBrowser（选择性 skill 暴露，提升规模性）
+- SMO（编译自然语言 skill 为状态-移动-结果图结构）
+
+## 攻防生态（2026 下半年）
+
+引用 MaliciousAgentSkillsBench 的论文已 20+ 篇，形成完整攻防体系：
+
+| 方向 | 代表工作 |
+|------|---------|
+| **攻击** | StealthyPoison（程序性投毒）· CoSA（Skill 冲突攻击）· CoRedSkill（AST 引导注入）· Runaway Reaction（良性 Skills 组合成恶意行为） |
+| **防御** | Sentinel（NLIP 工具边界审查）· SkillSecurer（prompt 注入检测与修补）· SKILLLITE（紧凑 LLM 证据引导审计）· Scan Before You Install · Control-Flow Integrity for Agent Skills |
+
