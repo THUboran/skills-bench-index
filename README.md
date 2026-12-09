@@ -58,23 +58,11 @@ Agent Skills 基准测试（Agent Skills Benchmarks）跨领域索引：软件�
 | **代码** | ⚠️ 暂未公开（上海人工智能实验室） |
 | **核心发现** | EBU（Enable But Underuse）：自主使用准确率 38.4% vs 明确指导 82.3%，gap 43.9pp；EBU-Evolve 自动改写 skill 提升 33–55pp |
 
-### [CHI-Bench](https://arxiv.org/abs/2605.16679)
-
-> Can AI Agents Automate End-to-End, Long-Horizon, Policy-Rich Healthcare Workflows?
-
-| | |
-|---|---|
-| **领域** | 美国医疗运营：prior authorization、utilization management、care management |
-| **规模** | 523 任务 · 20 模拟医疗应用 · 87 MCP 工具 · 1,290 文档操作手册 Skill（与 Johns Hopkins 合作） |
-| **代码** | [actava-ai/chi-bench](https://github.com/actava-ai/chi-bench) |
-| **核心结论** | 最强 agent pass@1 仅 28.0%；pass³ 无 agent 超 20%；失败集中于临床推理 35.4%、流程完成 23.3%、政策合规 13.2% |
-
 ## 法律
 
 > **空白领域**：目前没有法律领域的 Agent Skills Benchmark。法律领域有大量能力基准（LegalBench、LawAgentBench 等），但没有以 SKILL.md 格式为评估对象、通过配对评估量化 Skill 效用的基准。
 
 最可借鉴的设计模式：
-- **CHI-Bench** 的"操作手册即 Skill"：将 1,290 份 SOP 以 wiki 式 Skill 树组织（顶级 SKILL.md → 角色子技能 → 政策库），类比到法律领域即诉讼流程、检索规范、文书规范。
 - **FinSkillBench** 的"可执行验证器"：每个验收标准转成确定性测试，保证评估可审计。
 
 ## 汇总对比
@@ -85,7 +73,6 @@ Agent Skills 基准测试（Agent Skills Benchmarks）跨领域索引：软件�
 | 软件工程 | SWE-Skills-Bench | ✅ | +1.2% |
 | 金融 | FinSkillBench | ⚠️ | +16.2pp |
 | 医疗 | MedSkill-E2 | ⚠️ | gap 43.9pp（EBU） |
-| 医疗 | CHI-Bench | ✅ | —（基线仅 28%） |
 | 法律 | — | — | — |
 
 ## 补充：社区工具与官网
