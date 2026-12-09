@@ -113,6 +113,86 @@ SkillsBench 论文的官方网站，已升级至 **v1.1**：87 个 BenchFlow 原
 | **规模** | 5 个预置任务组 | 自定义任务 | 87 个正式任务 |
 | **适合** | 审计医疗/科学 Skills | Skill 作者快速自检 | 研究团队复现论文结果 |
 
+## Skill 研究体系全景
+
+Skills 研究已从"使用效果评估"扩展到"生成、检索、具身、科学、安全"五个方向：
+
+```
+Skills 研究体系
+├── 使用效果: SkillsBench → SWE-Skills-Bench → FinSkillBench → MedSkill-E2
+├── 生成能力: SkillLearnBench → SkillGenBench
+├── 检索增强: SRA-Bench (skill 库规模化后如何选择)
+├── 具身领域: EmbodiedSkillBench
+├── 科学领域: AtomisticSkillsBenchmark
+└── 安全审计: MaliciousAgentSkillsBench + MalSkillBench + SkillBench
+```
+
+## Skill 生成与检索
+
+### [SkillLearnBench](https://github.com/cxcscmu/SkillLearnBench)（COLM 2026，93 ⭐）
+
+首个评测 agent **自动生成 Skills** 能力的持续学习基准。
+
+| | |
+|---|---|
+| **规模** | 20 skill-dependent 任务 · 15 子域 · 100 验证实例 · 4 种方法基线 |
+| **核心问题** | 与 SkillsBench 互补：前者测"生成"，后者测"使用"——agent 能否从真实仓库自动产出有效 Skills |
+| **代码** | ✅ [cxcscmu/SkillLearnBench](https://github.com/cxcscmu/SkillLearnBench) |
+| **论文** | [OpenReview](https://openreview.net/pdf?id=ulrZEJrNXA) |
+
+### [SkillGenBench](https://arxiv.org/abs/2605.18693)
+
+首个将 **skill generation 本身**作为研究对象的基准。
+
+| | |
+|---|---|
+| **核心问题** | Agent 能否从代码仓库和文档生成正确、可复用、可执行的 Skills（而非仅使用已有 Skills） |
+| **代码** | [QuantaAlpha/SkillGenBench](https://github.com/QuantaAlpha/SkillGenBench) |
+
+### [SRA-Bench / SR-Agents](https://github.com/oneal2000/SR-Agents)（114 ⭐）
+
+**Skill Retrieval Augmentation**：技能库规模化后的检索方案。
+
+| | |
+|---|---|
+| **核心洞察** | "RAG 检索知识，SRA 检索能力"——技能库增长后全量注入不再可行，需按需检索 |
+| **规模** | SRA-Bench 基准 + SR-Agents 工具链，官方 [HuggingFace 数据集](https://huggingface.co/datasets/WeihangSu/SRA-Bench) |
+| **代码** | ✅ [oneal2000/SR-Agents](https://github.com/oneal2000/SR-Agents) |
+| **论文** | [arXiv 2604.24594](https://arxiv.org/abs/2604.24594) |
+
+## 具身与科学领域
+
+### [EmbodiedSkillBench](https://github.com/HanZhi306/EmbodiedSkill-Bench)
+
+具身智能 Skills 基准：LIBERO-Pro 物理仿真，测可复具身技能（动作模型、感知接口、程序知识）对物理任务的帮助与执行成本。
+
+### [AtomisticSkillsBenchmark](https://github.com/learningmatter-mit/AtomisticSkillsBenchmark)（MIT）
+
+31 个计算科学任务（化学、药物发现、ML 势能面、材料科学），7 模型 with/without AtomisticSkills 配对评估，附[实时 leaderboard](https://learningmatter-mit.github.io/AtomisticSkillsBenchmark/)。论文：[arXiv 2605.24002](https://arxiv.org/abs/2605.24002)。
+
+## 安全方向：恶意 Skills 检测
+
+### [MaliciousAgentSkillsBench](https://github.com/protectskills/MaliciousAgentSkillsBench)（USENIX Security 2026，82 ⭐）
+
+公开 Skills 安全审计基准，通过 USENIX 全部 artifact 评测（Available / Functional / Reproduced）。
+
+| | |
+|---|---|
+| **规模** | 三层嵌套数据集：98,380 公开 Skills → 4,287 静态可疑 → 157 行为确认恶意 |
+| **方法** | 静态分析 + 动态验证 + 人工标注三阶段 |
+| **论文** | [arXiv 2602.06547](https://arxiv.org/abs/2602.06547) — "Do Not Mention This to the User" |
+| **数据** | [HuggingFace](https://huggingface.co/datasets/ProtectSkills/MaliciousAgentSkillsBench) · [Zenodo](https://doi.org/10.5281/zenodo.20285751) |
+
+### [MalSkillBench](https://github.com/lxyeternal/MalSkillBench)（69 ⭐）
+
+运行时验证的恶意 Agent Skills 基准与生成流水线。
+
+| | |
+|---|---|
+| **规模** | 3,944 恶意 Skills（3,214 生成 + 703 野外采集 + 27 测试集） |
+| **攻击面** | 代码注入 + prompt injection + 混合指令-代码攻击 |
+| **论文** | [arXiv 2606.07131](https://arxiv.org/abs/2606.07131) |
+
 ## 本地 PDF
 
 所有论文 PDF 存放于本地 `skills bench/` 文件夹（`/Volumes/SanDisk/Computational Law/skills bench/`）。
