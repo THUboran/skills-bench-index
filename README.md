@@ -377,3 +377,60 @@ Skill 搜索与检索表示设计空间——评测基础设施研究。
 
 这是**成熟评测方法 + 空白领域**的组合：方法论已在已有论文中验证，LexSkill（36 原子 + 180 子原子）刚提供了现成 Skills 库，正是做法律 Skills Benchmark 的最佳时机。
 
+## 完整仓库速查表
+
+所有数据经 `gh api` 逐一核实（2026-12-09）。
+
+### Benchmark（按评测对象分类）
+
+| 仓库 | Stars | 创建日期 | 评测对象 | 评测方法 | 领域 | 论文 |
+|------|-------|---------|---------|---------|------|------|
+| [benchflow-ai/skillsbench](https://github.com/benchflow-ai/skillsbench) | 1,960 | 2025-12 | Skill 边际效用 | 确定性 pytest + 配对评估 | 11 跨领域 | [2602.12670](https://arxiv.org/abs/2602.12670) |
+| [ControllableModel/SWE-Skills-Bench](https://github.com/ControllableModel/SWE-Skills-Bench) | 8 | 2026-10 | SWE Skill 边际效用 | 需求驱动 pytest + 配对 | 软件工程 | [2603.15401](https://arxiv.org/abs/2603.15401) |
+| [cxcscmu/SkillLearnBench](https://github.com/cxcscmu/SkillLearnBench) | 93 | 2026-04 | Skill 生成 | 持续学习方法对比 | 通用 | COLM'26 |
+| [QuantaAlpha/SkillGenBench](https://github.com/QuantaAlpha/SkillGenBench) | 16 | 2026-05 | Skill 生成流水线 | 从仓库生成可执行 Skills | 通用 | [2605.18693](https://arxiv.org/abs/2605.18693) |
+| [oneal2000/SR-Agents](https://github.com/oneal2000/SR-Agents) | 114 | 2026-04 | Skill 检索 | 检索增强评估 | 通用 | [2604.24594](https://arxiv.org/abs/2604.24594) |
+| [learningmatter-mit/AtomisticSkillsBenchmark](https://github.com/learningmatter-mit/AtomisticSkillsBenchmark) | 3 | 2026-10 | 科学 Skills 效用 | Harbor + with/without 配对 | 化学/材料 | [2605.24002](https://arxiv.org/abs/2605.24002) |
+| [HanZhi306/EmbodiedSkill-Bench](https://github.com/HanZhi306/EmbodiedSkill-Bench) | 6 | 2026-10 | 具身 Skills 效用 | LIBERO-Pro 物理仿真 | 具身智能 | — |
+| [HanZhi306/SkillTV-Bench](https://github.com/HanZhi306/SkillTV-Bench) | 5 | 2026-08 | Judge Skills | Trajectory 评测/演化/分析 | 通用 | — |
+| [protectskills/MaliciousAgentSkillsBench](https://github.com/protectskills/MaliciousAgentSkillsBench) | 82 | 2026-02 | 恶意 Skills 检测 | 静态+动态+人工（98K→157） | 安全 | [2602.06547](https://arxiv.org/abs/2602.06547) |
+| [lxyeternal/MalSkillBench](https://github.com/lxyeternal/MalSkillBench) | 69 | 2026-01 | 恶意 Skills | 运行时验证 | 安全 | [2606.07131](https://arxiv.org/abs/2606.07131) |
+| [protectskills/MaliciousSkillBench](https://github.com/protectskills/MaliciousSkillBench) | 11 | 2026-08 | 恶意 Skills 检测 | 检测基准 | 安全 | — |
+| [Tasselszcx/SkillLifeBench](https://github.com/Tasselszcx/SkillLifeBench) | 1 | 2026-05 | 生命周期安全 | 创建→使用→退役 | 安全 | — |
+| [TankTechnology/skilldelta](https://github.com/TankTechnology/skilldelta) | 1 | 2026-09 | 增益预测 | 配对执行 + gain 预测 | 通用 | [2609.32274](https://arxiv.org/abs/2609.32274) |
+| [facebookresearch/secpriv-skill](https://github.com/facebookresearch/secpriv-skill) | 13 | 2026-05 | 安全/隐私 Skill | 128-case + with/without 配对 | 代码审查 | SecPriv |
+| [ThakiCloud/SKILLRET](https://github.com/ThakiCloud/SKILLRET) | 29 | 2026-04 | Skill 检索 | NL 查询检索 | 通用 | — |
+| [Einsia/WorkflowArena](https://github.com/Einsia/WorkflowArena) | 18 | 2026-11 | Workflow 编排 | 145 任务/8 领域 | 多 agent | [2611.12856](https://arxiv.org/abs/2611.12856) |
+| [BUAA-Self-Evolving/EvoLink-Bench](https://github.com/BUAA-Self-Evolving/EvoLink-Bench) | 10 | 2026-11 | 自进化 agent | 长程互依任务流 | 通用 | [2611.34400](https://arxiv.org/abs/2611.34400) |
+| [THUYRan/Legal-Skills-Chinese](https://github.com/THUYRan/Legal-Skills-Chinese) | — | 2026-11 | 法律 Skills（被评对象） | 36 原子+180 子原子+MCP | 法律（中文） | CIKM'26 |
+
+### 评测工具与基础设施
+
+| 仓库 | Stars | 创建日期 | 定位 | 评测方法 |
+|------|-------|---------|------|---------|
+| [NVIDIA/SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | 4,898 | 2026-06 | 官方多层评测框架 | 质量门控+安全扫描+兼容性+合成数据+CI 模板 |
+| [rpamis/comet](https://github.com/rpamis/comet) | 3,337 | 2026-05 | Skill workflow harness | 构建→执行→评估一体化 |
+| [pinchbench/skill](https://github.com/pinchbench/skill) | 1,391 | 2026-02 | Coding agent 基准 | 53 真实任务 + leaderboard |
+| [darkrishabh/agent-skills-eval](https://github.com/darkrishabh/agent-skills-eval) | 824 | 2026-05 | SKILL.md test runner | 实证检验 skill 提升效果 |
+| [EverMind-AI/SkillCorpus](https://github.com/EverMind-AI/SkillCorpus) | 713 | 2026-08 | Skill 语料库 | SKILL.md→corpora + 检索/评估工具链 |
+| [mgechev/skillgrade](https://github.com/mgechev/skillgrade) | 738 | 2026-02 | Skills "单元测试" | 确定性/LLM judge/人工三模式 |
+| [langchain-ai/skills-benchmarks](https://github.com/langchain-ai/skills-benchmarks) | 120 | 2026-01 | Skill 文档设计 | 测文档设计对遵循度影响 |
+| [fastxyz/skill-optimizer](https://github.com/fastxyz/skill-optimizer) | 87 | 2026-03 | Docker 评测优化 | 容器内确定性 eval |
+| [boheling/skillbench](https://github.com/boheling/skillbench) | 44 | 2026-05 | 确定性审计 | 脚本断言，4 维 100 分制 |
+| [TiesPetersen/SkillBenchmark](https://github.com/TiesPetersen/SkillBenchmark) | 13 | 2026-05 | 盲评 judge | LLM 盲评 + 置信区间 |
+
+### 综述与参考
+
+| 仓库 | Stars | 创建日期 | 内容 |
+|------|-------|---------|------|
+| [Cassie07/AgentSkill_Survey](https://github.com/Cassie07/AgentSkill_Survey) | 33 | 2026-06 | EMNLP 2026 综述：Evaluation and Evolution |
+
+### 仅论文、无官方仓库
+
+| 论文 | arXiv | 领域 | 核心结论 |
+|------|-------|------|---------|
+| FinSkillBench | [2608.18099](https://arxiv.org/abs/2608.18099) | 金融/投资管理 | 人工 Skills +16.2pp；可执行脚本是关键 |
+| MedSkill-E2 (EBU-Bench) | [2611.34250](https://arxiv.org/abs/2611.34250) | 医疗 | EBU gap 43.9pp（有 skill 但不用） |
+| SkillBuffBench | [2611.22017](https://arxiv.org/abs/2611.22017) | 通用 | 跨 harness/模型/访问模式测量 |
+| ClawShiftBench | [2611.35510](https://arxiv.org/abs/2611.35510) | 通用 | Skill 跨环境可迁移性 |
+
