@@ -264,3 +264,71 @@ Skills 全生命周期安全评估（创建 → 使用 → 退役），含代码
 | **攻击** | StealthyPoison（程序性投毒）· CoSA（Skill 冲突攻击）· CoRedSkill（AST 引导注入）· Runaway Reaction（良性 Skills 组合成恶意行为） |
 | **防御** | Sentinel（NLIP 工具边界审查）· SkillSecurer（prompt 注入检测与修补）· SKILLLITE（紧凑 LLM 证据引导审计）· Scan Before You Install · Control-Flow Integrity for Agent Skills |
 
+## 评测方法前沿：从"有没有用"到四个精细维度
+
+现有评测生态已从基本 delta 测量（SkillsBench）演进到四个更精细的评测维度。法律 Skills Benchmark 应直接站在这些维度之上，而非重复基本测量。
+
+### 1. 预测性评测：SkillDelta
+
+### [SkillDelta](https://github.com/TankTechnology/skilldelta)（[arXiv 2609.32274](https://arxiv.org/abs/2609.32274)）
+
+**核心洞察**：Skills 经常没用甚至有害，还消耗 token——能否在执行前预测？
+
+| | |
+|---|---|
+| **方法** | 从配对历史执行中预测 task-conditional skill gain，然后决定 Use / Skip |
+| **评测维度** | 预测 delta（而非测量 delta）——需要配对执行数据，是 benchmark 该提供的基础设施 |
+| **代码** | ✅ [TankTechnology/skilldelta](https://github.com/TankTechnology/skilldelta)（含 DeepSeek Harness 插件，[中文说明](https://github.com/TankTechnology/skilldelta/blob/main/plugins/dsh-skilldelta/README.zh.md)） |
+
+### 2. 过程性评测：Skill Uptake 审计
+
+### From Availability to Utility（[arXiv 2612.01715](https://arxiv.org/abs/2612.01715)）
+
+**核心洞察**："有 skill" ≠ "用了 skill"。agent 要先发现、再解读、再转化为 verifier 合规的动作。
+
+| | |
+|---|---|
+| **规模** | 87 任务 × 4 模型家族，348 配对结果 + 1,044 诊断运行 |
+| **评测维度** | trajectory-level engagement（使用参与度）而非仅仅最终结果——与 MedSkill-E2 的 EBU gap 思路一致但方法论更精细 |
+
+### 3. 条件性评测
+
+已有基准：SkillBuffBench（跨 harness/模型/访问模式/memory）、ClawShiftBench（跨环境可迁移性）。
+
+### 4. 安全性评测
+
+已有基准：MaliciousAgentSkillsBench、MalSkillBench、SkillLifeBench（生命周期安全）。
+
+## 生态研究
+
+### How Agent Skills Evolve（[arXiv 2611.04456](https://arxiv.org/abs/2611.04456)）
+
+84,200 个 Skills、750,898 commits 的 GitHub 大规模实证研究，手工构建 skill 组件分类法。为评测提供生态全景数据。
+
+### A Systematic Survey of Agentic Skills（[arXiv 2608.29596](https://arxiv.org/abs/2608.29596)）
+
+架构、生命周期、安全全景综述。可作为 Skills Benchmark 论文 related work 的骨架。
+
+### Skill-Venus（[arXiv 2611.38132](https://arxiv.org/abs/2611.38132)）与 SkillRep（[arXiv 2610.32336](https://arxiv.org/abs/2610.32336)）
+
+Skill 搜索与检索表示设计空间——评测基础设施研究。
+
+## 法律 Skills Benchmark 评测矩阵（研究提案骨架）
+
+参照已有 benchmark 的设计维度，法律领域的空白矩阵：
+
+| 评测维度 | 已有参考 | 法律领域现状 |
+|---------|---------|------------|
+| 边际效用 delta（SkillsBench 方法） | ✅ 成熟方法 | ❌ 无 |
+| 逐 skill 效用分解 | SWE-Skills-Bench | ❌ 无 |
+| EBU gap（使用不足） | MedSkill-E2 | ❌ 无 |
+| token 开销 vs 效用 | FinSkillBench | ❌ 无 |
+| 预测性评测（执行前判断） | SkillDelta | ❌ 无 |
+| 过程性评测（uptake 审计） | Availability to Utility | ❌ 无 |
+| 跨 harness 验证 | SkillBuffBench | ❌ 无 |
+| Skill 安全性 | MaliciousAgentSkillsBench | ❌ 无 |
+| Skill 可迁移性 | ClawShiftBench | ❌ 无 |
+| Skill 生成能力 | SkillLearnBench | ❌ 无 |
+
+这是**成熟评测方法 + 空白领域**的组合：方法论已在已有论文中验证，LexSkill（36 原子 + 180 子原子）刚提供了现成 Skills 库，正是做法律 Skills Benchmark 的最佳时机。
+
