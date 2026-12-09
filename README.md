@@ -313,6 +313,51 @@ Skills 全生命周期安全评估（创建 → 使用 → 退役），含代码
 
 Skill 搜索与检索表示设计空间——评测基础设施研究。
 
+## 评测工具与数据集（多 agent 检索验收）
+
+以下发现经子 agent 并行检索 + 主 agent 逐一验证仓库真实性后收录。
+
+### 重磅：NVIDIA SkillEvaluator（4,896 ⭐）
+
+[NVIDIA/SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) — 官方多层 Skills 评测框架：
+
+| | |
+|---|---|
+| **评测维度** | 质量门控 + 安全扫描 + harness 兼容性检查 + 语义重叠检测 + 合成评测数据生成 + live agent 行为评测 |
+| **工程化** | 提供可复用 CI 模板，可接入任意仓库 |
+
+### EMNLP 2026 综述
+
+### [AgentSkill_Survey](https://github.com/Cassie07/AgentSkill_Survey)（33 ⭐）
+
+**Agent Skill Evaluation and Evolution: Frameworks and Benchmarks**（EMNLP 2026）——系统综述 skill creation/usage/evolution/evaluation，并整理 skill-centric benchmark 分类。与本文索引高度互补。
+
+### 专业评测工具
+
+| 工具 | Stars | 定位 |
+|------|-------|------|
+| [mgechev/skillgrade](https://github.com/mgechev/skillgrade) | 738 | Agent Skills 的"单元测试"：确定性脚本 / LLM judge / 人工评分三模式 |
+| [darkrishabh/agent-skills-eval](https://github.com/darkrishabh/agent-skills-eval) | 824 | SKILL.md test runner，实证检验 skill 是否提升任务表现 |
+| [fastxyz/skill-optimizer](https://github.com/fastxyz/skill-optimizer) | 87 | Docker 化 Skills 评测与优化 workbench |
+| [trajectoryRL/trajrl-bench](https://github.com/trajectoryRL/trajrl-bench) | 1 | SSH sandbox + mock services + LLM judge + delta evaluation |
+
+### 专业领域 Skill Benchmark
+
+| 基准 | 领域 | 内容 |
+|------|------|------|
+| [facebookresearch/secpriv-skill](https://github.com/facebookresearch/secpriv-skill) | 代码审查（安全 CWE + 隐私 GDPR） | 128-case Python 基准、ground truth、eval harness，with/without-skill 配对 |
+| [ThakiCloud/SKILLRET](https://github.com/ThakiCloud/SKILLRET) | Skill 检索 | 6,006 个开源 skills，自然语言查询检索最相关 skill 的基准 |
+| [EverMind-AI/SkillCorpus](https://github.com/EverMind-AI/SkillCorpus) | Skill 语料库 | SKILL.md 整理为 corpora，含检索/评估/导出工具链 |
+| [pinchbench/skill](https://github.com/pinchbench/skill) | Coding agent | 53 个真实 agent 任务 + 公开 leaderboard |
+| [langchain-ai/skills-benchmarks](https://github.com/langchain-ai/skills-benchmarks) | Skill 文档设计 | 测 skill 文档设计对 Claude Code 遵循推荐模式的影响 |
+| [rpamis/comet](https://github.com/rpamis/comet) | Workflow harness | 面向 agent skill 工作流的构建/执行/评估 |
+
+### 多 agent workflow 基准（官方仓库确认）
+
+- **WorkflowArena**：[Einsia/WorkflowArena](https://github.com/Einsia/WorkflowArena) — 145 个 workflow 任务、8 领域、17 任务形式
+- **EvoLink-Bench**：[BUAA-Self-Evolving/EvoLink-Bench](https://github.com/BUAA-Self-Evolving/EvoLink-Bench) — 北航，自进化 agent 长程互依任务流
+- **SkillTV-Bench**：[HanZhi306/SkillTV-Bench](https://github.com/HanZhi306/SkillTV-Bench) — judge skills 评测、演化与分析
+
 ## 法律 Skills Benchmark 评测矩阵（研究提案骨架）
 
 参照已有 benchmark 的设计维度，法律领域的空白矩阵：
