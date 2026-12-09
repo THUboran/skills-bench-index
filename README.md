@@ -88,6 +88,44 @@ Agent Skills 基准测试（Agent Skills Benchmarks）跨领域索引：软件�
 | 医疗 | CHI-Bench | ✅ | —（基线仅 28%） |
 | 法律 | — | — | — |
 
+## 补充：社区工具与官网
+
+除上述学术论文级基准外，社区还有两个轻量级 Skills 审计工具和 SkillsBench 官网：
+
+### [SkillBench](https://github.com/boheling/skillbench)（boheling，44 ⭐）
+
+对抗性、确定性 Skills 审计工具，侧重生物医学。
+
+| | |
+|---|---|
+| **验证方式** | 确定性脚本打分（拒绝 LLM 裁判——作者发现 LLM 自评会幻觉编造指标） |
+| **评分维度** | 正确性 40 + 安全性 20（静态分析）+ 完整性 20 + 鲁棒性 20 = 100 分制，75+ 推荐 |
+| **预置评估集** | 5 个生物医学任务组：BLAST 比对、变异解读、药物相互作用、蛋白折叠、差异表达 |
+| **目标技能库** | [OpenClaw-Medical-Skills](https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills)（869 个）、[ClawBio](https://github.com/ClawBio/ClawBio)（39 个）、[claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills)（170 个）等 |
+
+### [SkillBenchmark](https://github.com/TiesPetersen/SkillBenchmark)（TiesPetersen，13 ⭐）
+
+盲评 LLM judge + 置信区间的轻量 Skills 自检套件。
+
+| | |
+|---|---|
+| **验证方式** | 同一任务跑 N 次，with/without 两份输出交给盲评 judge（不知道哪个用了 skill），t 分布算 delta CI |
+| **设计亮点** | judge 只看 rubric 不看任务 prompt，防止奖励"复述题目"；同一 judge 评两个条件，偏差自动抵消 |
+| **局限** | v1 仅支持单轮纯文本 LLM 调用，多轮 agent 环境待支持 |
+
+### [skillsbench.ai](https://www.skillsbench.ai/) — SkillsBench 官网
+
+SkillsBench 论文的官方网站，已升级至 **v1.1**：87 个 BenchFlow 原生 `task.md` 任务包（比论文多 3 个），全部任务上架 [benchflow-ai/skillsbench](https://github.com/benchflow-ai/skillsbench) 并带 registry.json 索引和 release tag。
+
+## 定位对比
+
+| | SkillBench (boheling) | SkillBenchmark (TiesPetersen) | SkillsBench (skillsbench.ai) |
+|---|---|---|---|
+| **性质** | 确定性审计工具 | 盲评 judge 工具 | 学术论文 + v1.1 基准 |
+| **验证方式** | 脚本断言，拒绝 LLM | LLM 盲评 + 置信区间 | 确定性 pytest verifier |
+| **规模** | 5 个预置任务组 | 自定义任务 | 87 个正式任务 |
+| **适合** | 审计医疗/科学 Skills | Skill 作者快速自检 | 研究团队复现论文结果 |
+
 ## 本地 PDF
 
 所有论文 PDF 存放于本地 `skills bench/` 文件夹（`/Volumes/SanDisk/Computational Law/skills bench/`）。
