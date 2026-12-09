@@ -1,0 +1,94 @@
+# Skills Bench Index
+
+Agent Skills 基准测试（Agent Skills Benchmarks）跨领域索引：软件工程、金融、医疗。
+
+## 背景
+
+[Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) 是结构化的程序性知识包（SKILL.md + 资源），在推理时注入 agent 上下文，无需微调即可扩展模型能力。以下基准通过配对评估（with/without Skills）量化 Skills 的边际效用。
+
+## 跨领域通用
+
+### [SkillsBench](https://arxiv.org/abs/2602.12670)
+
+> Benchmarking How Well Agent Skills Work Across Diverse Tasks
+
+| | |
+|---|---|
+| **领域** | 11 个领域：医疗、制造、网络安全、自然科学、能源、办公、金融、内容、机器人、数学、软件工程 |
+| **规模** | 84 任务 · 7,308 轨迹 · 7 模型-harness 配置 |
+| **代码** | [benchflow-ai/skillsbench](https://github.com/benchflow-ai/skillsbench) |
+| **核心结论** | 人工 Skills +16.2pp；自生成 Skills ≈ 0；2–3 个 Skills 最优；小模型 + Skills 可超大模型 |
+
+## 软件工程
+
+### [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401)
+
+> Do Agent Skills Actually Help in Real-World Software Engineering?
+
+| | |
+|---|---|
+| **领域** | 6 个 SWE 子领域：DevOps、API、Data/ML、监控、安全、工具 |
+| **规模** | 49 Skills · ~565 任务实例 · 真实 GitHub 项目（固定 commit） |
+| **代码** | [ControllableModel/SWE-Skills-Bench](https://github.com/ControllableModel/SWE-Skills-Bench) |
+| **核心结论** | 平均仅 +1.2%；39/49 Skills delta=0；7 个有正收益（最高 +30%）；3 个有害（最高 -10%，上下文干扰） |
+
+## 金融
+
+### [FinSkillBench](https://arxiv.org/abs/2608.18099)
+
+> Evaluating AI Agents and Domain Skills for Investment Management
+
+| | |
+|---|---|
+| **领域** | 投资管理：组合构建、风险管理、基本面分析 |
+| **规模** | 12 子任务 · 2,603 任务 · 17,820 episodes · 9 模型 |
+| **代码** | ⚠️ 暂未公开（ICCAIF 2026，论文声称将放出 benchmark、工具、skill 包和全部 trajectories） |
+| **核心结论** | 人工 Skills +16.2pp（0.366 → 0.528）；自生成无效但 token 翻倍；可执行脚本 + 文档组合是关键 |
+
+## 医疗
+
+### [MedSkill-E2](https://arxiv.org/abs/2611.34250)
+
+> Evaluating and Evolving Skills for Medical Agents
+
+| | |
+|---|---|
+| **领域** | 临床计算、生物医学数据分析、文献筛选、功能证据评估 |
+| **规模** | 331 任务（Lite: 154）· 12 任务组 · 9 模型 × 2 harness |
+| **代码** | ⚠️ 暂未公开（上海人工智能实验室） |
+| **核心发现** | EBU（Enable But Underuse）：自主使用准确率 38.4% vs 明确指导 82.3%，gap 43.9pp；EBU-Evolve 自动改写 skill 提升 33–55pp |
+
+### [CHI-Bench](https://arxiv.org/abs/2605.16679)
+
+> Can AI Agents Automate End-to-End, Long-Horizon, Policy-Rich Healthcare Workflows?
+
+| | |
+|---|---|
+| **领域** | 美国医疗运营：prior authorization、utilization management、care management |
+| **规模** | 523 任务 · 20 模拟医疗应用 · 87 MCP 工具 · 1,290 文档操作手册 Skill（与 Johns Hopkins 合作） |
+| **代码** | [actava-ai/chi-bench](https://github.com/actava-ai/chi-bench) |
+| **核心结论** | 最强 agent pass@1 仅 28.0%；pass³ 无 agent 超 20%；失败集中于临床推理 35.4%、流程完成 23.3%、政策合规 13.2% |
+
+## 法律
+
+> **空白领域**：目前没有法律领域的 Agent Skills Benchmark。法律领域有大量能力基准（LegalBench、LawAgentBench 等），但没有以 SKILL.md 格式为评估对象、通过配对评估量化 Skill 效用的基准。
+
+最可借鉴的设计模式：
+- **CHI-Bench** 的"操作手册即 Skill"：将 1,290 份 SOP 以 wiki 式 Skill 树组织（顶级 SKILL.md → 角色子技能 → 政策库），类比到法律领域即诉讼流程、检索规范、文书规范。
+- **FinSkillBench** 的"可执行验证器"：每个验收标准转成确定性测试，保证评估可审计。
+
+## 汇总对比
+
+| 领域 | Benchmark | 代码 | 平均提升 |
+|------|-----------|------|---------|
+| 跨领域 | SkillsBench | ✅ | +16.2pp |
+| 软件工程 | SWE-Skills-Bench | ✅ | +1.2% |
+| 金融 | FinSkillBench | ⚠️ | +16.2pp |
+| 医疗 | MedSkill-E2 | ⚠️ | gap 43.9pp（EBU） |
+| 医疗 | CHI-Bench | ✅ | —（基线仅 28%） |
+| 法律 | — | — | — |
+
+## 本地 PDF
+
+所有论文 PDF 存放于本地 `skills bench/` 文件夹（`/Volumes/SanDisk/Computational Law/skills bench/`）。
+
