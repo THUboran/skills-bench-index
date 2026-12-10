@@ -6,6 +6,45 @@ Agent Skills 基准测试（Agent Skills Benchmarks）跨领域索引：软件�
 
 [Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) 是结构化的程序性知识包（SKILL.md + 资源），在推理时注入 agent 上下文，无需微调即可扩展模型能力。以下基准通过配对评估（with/without Skills）量化 Skills 的边际效用。
 
+## 总表
+
+| 项目 | 论文 | 领域 | 具体做了什么（可参考点） | 类型 |
+|------|------|------|------------------------|------|
+| [NVIDIA/SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | — | 通用 | 官方多层评测框架：质量门控+安全扫描+兼容性+合成数据+CI 模板；多层架构（文档层→执行层→行为层）+语义重叠检测 | 评测框架 |
+| [benchflow-ai/skillsbench](https://github.com/benchflow-ai/skillsbench) | [2602.12670](https://arxiv.org/abs/2602.12670) | 11 跨领域 | 84 任务×三条件×7 配置=7,308 轨迹，确定性 pytest+oracle+防泄漏；配对评估黄金标准、"少即是多"、自生成无效 | Benchmark |
+| [ControllableModel/SWE-Skills-Bench](https://github.com/ControllableModel/SWE-Skills-Bench) | [2603.15401](https://arxiv.org/abs/2603.15401) | 软件工程 | 49 skills×565 任务，逐 skill delta+token ρ+CE；token 与结果解耦、上下文干扰三阶段退化、需求驱动验证 | Benchmark |
+| [rpamis/comet](https://github.com/rpamis/comet) | — | 通用 | Skill workflow harness：构建→执行→评估一体化 | 评测框架 |
+| [cxcscmu/SkillLearnBench](https://github.com/cxcscmu/SkillLearnBench) | [COLM'26](https://openreview.net/pdf?id=ulrZEJrNXA) | 通用 | 20 任务×15 子域×100 实例，评 agent 自动生成 skills 的持续学习能力；预生成 skills 对比 | Benchmark |
+| [QuantaAlpha/SkillGenBench](https://github.com/QuantaAlpha/SkillGenBench) | [2605.18693](https://arxiv.org/abs/2605.18693) | 通用 | 首个以 skill generation 为研究对象的 benchmark，从仓库/文档生成可执行 skills | Benchmark |
+| [oneal2000/SR-Agents](https://github.com/oneal2000/SR-Agents) | [2604.24594](https://arxiv.org/abs/2604.24594) | 通用 | SRA-Bench："RAG 检索知识，SRA 检索能力"，技能库规模化后按需检索；官方 HF 数据集 | Benchmark |
+| FinSkillBench | [2608.18099](https://arxiv.org/abs/2608.18099) | 金融/投资管理 | 12 子任务×17,820 episodes×9 模型，人工 Skills +16.2pp；可执行脚本+文档组合、跨 harness 验证、point-in-time discipline、专用 scorer | Benchmark（无仓库） |
+| MedSkill-E2 | [2611.34250](https://arxiv.org/abs/2611.34250) | 医疗 | EBU gap 43.9pp（有 skill 但不用）；四条件评估设计；EBU-Evolve 自动改写 skill 提升 33-55pp | Benchmark（无仓库） |
+| [learningmatter-mit/AtomisticSkillsBenchmark](https://github.com/learningmatter-mit/AtomisticSkillsBenchmark) | [2605.24002](https://arxiv.org/abs/2605.24002) | 化学/材料 | 31 Harbor 任务×7 模型配对+实时 leaderboard；versioned benchmark 维护流程（v0.1→v0.2 审计） | Benchmark |
+| [HanZhi306/EmbodiedSkill-Bench](https://github.com/HanZhi306/EmbodiedSkill-Bench) | — | 具身智能 | LIBERO-Pro 物理仿真，测具身技能效用与执行成本（成功率+token+时间） | Benchmark |
+| [facebookresearch/secpriv-skill](https://github.com/facebookresearch/secpriv-skill) | — | 代码审查 | 128-case（CWE+GDPR）+held-out 真阴性子集+with/without 配对；防过度检测（误报控制） | Benchmark |
+| [protectskills/MaliciousAgentSkillsBench](https://github.com/protectskills/MaliciousAgentSkillsBench) | [2602.06547](https://arxiv.org/abs/2602.06547) | 安全 | 三层数据集（98K→4,287→157 恶意），静态+动态+人工；USENIX artifact 三徽章标准 | Benchmark |
+| [lxyeternal/MalSkillBench](https://github.com/lxyeternal/MalSkillBench) | [2606.07131](https://arxiv.org/abs/2606.07131) | 安全 | 3,944 恶意 skills，运行时 sandbox 验证，代码注入+prompt 注入+混合攻击 | Benchmark |
+| [protectskills/MaliciousSkillBench](https://github.com/protectskills/MaliciousSkillBench) | — | 安全 | 恶意 skill 检测基准 | Benchmark |
+| [Tasselszcx/SkillLifeBench](https://github.com/Tasselszcx/SkillLifeBench) | — | 安全 | Skills 全生命周期安全评估（创建→使用→退役） | Benchmark |
+| [TankTechnology/skilldelta](https://github.com/TankTechnology/skilldelta) | [2609.32274](https://arxiv.org/abs/2609.32274) | 通用 | 从配对历史执行预测 skill gain，执行前决定 Use/Skip；预测性评测维度，含 DeepSeek Harness 插件 | 评测框架 |
+| From Availability to Utility | [2612.01715](https://arxiv.org/abs/2612.01715) | 通用 | 87 任务×4 模型，348 配对+1,044 诊断，测 trajectory-level engagement；"有 skill ≠ 用了 skill" | 论文 |
+| What Does Skill Lift Measure? | [2611.33943](https://arxiv.org/abs/2611.33943) | 通用 | 对 SkillsBench 源码级审计+噪声重分析（8,769 轨迹），质疑 +16.2pp；敏感性分析必要性 | 论文 |
+| SkillBuffBench | [2611.22017](https://arxiv.org/abs/2611.22017) | 通用 | 跨 harness/模型/访问模式/memory 全维度测量 Skills 贡献 | 论文（无仓库） |
+| ClawShiftBench | [2611.35510](https://arxiv.org/abs/2611.35510) | 通用 | Skill 跨环境可迁移性（portability） | 论文（无仓库） |
+| [Einsia/WorkflowArena](https://github.com/Einsia/WorkflowArena) | [2611.12856](https://arxiv.org/abs/2611.12856) | 多 agent 工作流 | 145 workflow 任务、8 领域、17 任务形式 | Benchmark |
+| [BUAA-Self-Evolving/EvoLink-Bench](https://github.com/BUAA-Self-Evolving/EvoLink-Bench) | [2611.34400](https://arxiv.org/abs/2611.34400) | 通用 | 自进化 agent 长程互依任务流评测 | Benchmark |
+| [ThakiCloud/SKILLRET](https://github.com/ThakiCloud/SKILLRET) | — | Skill 检索 | 6,006 开源 skills 检索基准，NL 查询→最相关 skill | Benchmark |
+| [EverMind-AI/SkillCorpus](https://github.com/EverMind-AI/SkillCorpus) | — | Skill 语料库 | SKILL.md→retrieval-ready corpora，含检索/评估工具链 | 基础设施 |
+| [pinchbench/skill](https://github.com/pinchbench/skill) | — | Coding agent | 53 真实任务+公开 leaderboard；leaderboard 运营模式 | Benchmark |
+| [langchain-ai/skills-benchmarks](https://github.com/langchain-ai/skills-benchmarks) | — | Skill 文档设计 | 测文档写法对 Claude Code 遵循度影响；skill 文档质量本身可评测 | Benchmark |
+| [darkrishabh/agent-skills-eval](https://github.com/darkrishabh/agent-skills-eval) | — | 通用 | SKILL.md test runner，实证检验提升效果 | 评测工具 |
+| [mgechev/skillgrade](https://github.com/mgechev/skillgrade) | — | 通用 | Skills "单元测试"，确定性/LLM judge/人工三模式切换 | 评测工具 |
+| [fastxyz/skill-optimizer](https://github.com/fastxyz/skill-optimizer) | — | 通用 | Docker 化评测优化 workbench，容器内确定性 eval | 评测工具 |
+| [boheling/skillbench](https://github.com/boheling/skillbench) | — | 生物医学 | 确定性审计（拒绝 LLM 裁判），4 维 100 分制+5 个预置评估组 | 评测工具 |
+| [TiesPetersen/SkillBenchmark](https://github.com/TiesPetersen/SkillBenchmark) | — | 通用 | 盲评 judge+置信区间；judge 不看任务 prompt 防复述奖励 | 评测工具 |
+| [Cassie07/AgentSkill_Survey](https://github.com/Cassie07/AgentSkill_Survey) | — | 综述 | EMNLP 2026 综述：creation/usage/evolution/evaluation 分类 | 综述 |
+| [THUYRan/Legal-Skills-Chinese](https://github.com/THUYRan/Legal-Skills-Chinese) | CIKM'26 ([Zenodo](https://doi.org/10.5281/zenodo.20577966)) | 法律（中文） | 36 原子+180 子原子+MCP（87M 判决+2,200 法规）+三 agent 系统；作为被评测对象，缺逐 skill delta/EBU/token 精细评测 | 被评测对象 |
+
 ## 跨领域通用
 
 ### [SkillsBench](https://arxiv.org/abs/2602.12670)
